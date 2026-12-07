@@ -27,7 +27,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: local.pit
-        PRODUCT_NAME: pit
+        PRODUCT_NAME: pit-legacy
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Automatic
@@ -63,7 +63,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: local.pit.projects
-        PRODUCT_NAME: PIT Projects
+        PRODUCT_NAME: pit
+        PRODUCT_MODULE_NAME: PIT_Projects
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Automatic
