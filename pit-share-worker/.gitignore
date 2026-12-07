@@ -1,0 +1,4 @@
+.share-token
+.wrangler/
+node_modules/
+.dev.vars

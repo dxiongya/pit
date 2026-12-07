@@ -1,0 +1,11 @@
+{
+  "name": "pit-share-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "CLOUDFLARE_ACCOUNT_ID=7c68d43b895e9eb92d129f79dd359479 npx wrangler dev",
+    "deploy": "CLOUDFLARE_ACCOUNT_ID=7c68d43b895e9eb92d129f79dd359479 npx wrangler deploy",
+    "tail": "CLOUDFLARE_ACCOUNT_ID=7c68d43b895e9eb92d129f79dd359479 npx wrangler tail"
+  }
+}

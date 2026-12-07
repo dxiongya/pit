@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pit-share",
+  "main": "src/index.js",
+  "compatibility_date": "2025-05-01",
+  "observability": {
+    "enabled": true
+  },
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "pit-shares"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SHARES",
+      "id": "f822433c9ea74fa4874a8fc9bdff499a"
+    }
+  ]
+}

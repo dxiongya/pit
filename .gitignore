@@ -1,0 +1,34 @@
+# macOS & Xcode
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.moved-aside
+DerivedData/
+.build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Build & Release Artifacts
+dist/
+out/
+
+# Node / Cloudflare Worker
+node_modules/
+.wrangler/
+.dev.vars
+*.log*
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+**/.share-token
+
+# Local Agent Tooling
+.agents/
+.claude/
+agent/
+PITProjects/.agents/
+skills-lock.json

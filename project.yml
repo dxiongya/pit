@@ -1,0 +1,89 @@
+name: pit
+options:
+  bundleIdPrefix: local
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  GRDB:
+    url: https://github.com/groue/GRDB.swift
+    from: 7.0.0
+targets:
+  pit:
+    type: application
+    platform: macOS
+    sources:
+      - path: pit
+    info:
+      path: pit/Info.plist
+      properties:
+        CFBundleName: pit
+        CFBundleDisplayName: pit
+        CFBundleShortVersionString: "0.3.0"
+        CFBundleVersion: "3"
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSPrincipalClass: NSApplication
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.pit
+        PRODUCT_NAME: pit
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        ARCHS: arm64
+        ONLY_ACTIVE_ARCH: YES
+    dependencies:
+      - package: GRDB
+        product: GRDB
+  PITProjects:
+    type: application
+    platform: macOS
+    sources:
+      - path: PITProjects
+        excludes:
+          - ".agents/**"
+          - "Resources/PitChromeExtension/**"
+      - path: PITProjects/Resources/PitChromeExtension
+        type: folder
+      - path: pit
+        includes:
+          - Assets.xcassets/**
+          - Models/**
+          - Paste/**
+          - Store/DatabaseManager.swift
+          - Store/ItemStore.swift
+          - Store/SearchService.swift
+          - AI/AIEnrichmentService.swift
+          - UI/Theme.swift
+          - UI/ItemCardView.swift
+          - UI/QuickLookController.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.pit.projects
+        PRODUCT_NAME: PIT Projects
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        ARCHS: arm64
+    info:
+      path: PITProjects/Info.plist
+      properties:
+        CFBundleName: pit
+        CFBundleDisplayName: pit
+        CFBundleShortVersionString: "0.3.0"
+        CFBundleVersion: "3"
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSPrincipalClass: NSApplication
+        NSMicrophoneUsageDescription: 录制语音灵感并保留原始音频文件。
+        NSSpeechRecognitionUsageDescription: 将语音灵感自动转写并整理为文字笔记。
+        NSScreenCaptureUsageDescription: 录制你选中的窗口或屏幕，并把视频保存到当前项目。
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    dependencies:
+      - package: GRDB
+        product: GRDB
